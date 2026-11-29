@@ -96,8 +96,7 @@ class BattleController extends Controller
         }
 
         if (session('battle_winner')) {
-            return redirect()->route('battle.result',
-                ['room' => $room->id_room]);
+            return redirect()->route('game.index', compact('rooms'));
         }
 
         $soalIdA = $playerA['queue'][0] ?? null;

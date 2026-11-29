@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Guru;
 use App\Http\Controllers\Controller;
 use App\Models\Room;
 use App\Models\Soal;
-use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -111,18 +110,14 @@ class RoomController extends Controller
     {
         Gate::authorize('delete', $room);
  
-        try {
-            $room->delete();
-        } catch (QueryException $e) {
-            if ($e->getCode() === '23000') {
-                return back()->withErrors([
-                    'hapus' => "Room {$room->nama_room} tidak bisa dihapus karena sudah punya hasil siswa. "
-                             . 'Nonaktifkan saja lewat halaman Detail.',
-                ]);
-            }
- 
-            throw $e;
+        if ($room->assessmentResults()->exists()) {
+            return back()->withErrors([
+                'hapus' => "Room {$room->nama_room} tidak bisa dihapus karena sudah punya hasil siswa. "
+                         . 'Nonaktifkan saja lewat halaman Detail.',
+            ]);
         }
+
+        $room->delete();
  
         return back()->with('success', "Room {$room->nama_room} berhasil dihapus.");
     }
