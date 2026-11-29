@@ -28,7 +28,7 @@ class BattleController extends Controller
             abort(403, 'Room tidak tersedia.');
         }
 
-        return view('battle.show', compact('room'));
+        return view('battle.show');
     }
 
     public function start(Request $request, $room)
