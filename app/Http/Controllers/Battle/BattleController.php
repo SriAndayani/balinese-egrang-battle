@@ -28,7 +28,7 @@ class BattleController extends Controller
             abort(403, 'Room tidak tersedia.');
         }
 
-        return view('battle.show');
+        return view('battle.show', compact('room'));
     }
 
     public function start(Request $request, $room)
@@ -96,7 +96,7 @@ class BattleController extends Controller
         }
 
         if (session('battle_winner')) {
-            return redirect()->route('game.index', compact('rooms'));
+            return redirect()->route('game.index');
         }
 
         $soalIdA = $playerA['queue'][0] ?? null;
