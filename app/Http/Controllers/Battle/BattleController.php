@@ -10,7 +10,7 @@ use Illuminate\Http\Request;
 class BattleController extends Controller
 {
 
-    const WIN_TARGET = 7;
+    const WIN_TARGET = 10;
 
     const STREAK_BOOST_THRESHOLD = 3;
 

@@ -16,7 +16,7 @@
     const BATTLE_CONFIG = {
         answerUrl : '{{ route("battle.answer", $room->id_room) }}',
         csrfToken : '{{ csrf_token() }}',
-        winTarget : 7,
+        winTarget : {{ \App\Http\Controllers\Battle\BattleController::WIN_TARGET }},
         reward    : {{ (int) ($room->reward ?? 0) }},
 
         gambar: {
@@ -54,7 +54,7 @@
         {{-- Skor Pemain 1 (kiri) --}}
         <div class="info-pemain info-a">
             <div class="popup-notify" id="popup-a"></div>
-            <div class="progress-badge badge-a" id="progress-info-a">0/7</div>
+            <div class="progress-badge badge-a" id="progress-info-a">0/{{ \App\Http\Controllers\Battle\BattleController::WIN_TARGET }}</div>
             <div class="streak-dots">
                 <i class="streak-dot" id="streak-a-1"></i>
                 <i class="streak-dot" id="streak-a-2"></i>
@@ -86,7 +86,7 @@
         {{-- Skor Pemain 2 (kanan) --}}
         <div class="info-pemain info-b">
             <div class="popup-notify" id="popup-b"></div>
-            <div class="progress-badge badge-b" id="progress-info-b">0/7</div>
+            <div class="progress-badge badge-b" id="progress-info-b">0/{{ \App\Http\Controllers\Battle\BattleController::WIN_TARGET }}</div>
             <div class="streak-dots">
                 <i class="streak-dot" id="streak-b-1"></i>
                 <i class="streak-dot" id="streak-b-2"></i>
